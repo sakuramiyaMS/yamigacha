@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>みくしき 闇ガチャ｜バナイベラスラン特設</title>
+  <style>
+    :root {
+      --bg-dark: #0e0a14;
+      --bg-card: #191224;
+      --bg-card-sub: #221831;
+      --sakura: #ff8fb8;
+      --sakura-light: #ffc2d9;
+      --lavender: #b98eff;
+      --gold: #ffd470;
+      --crimson: #ff4d6d;
+      --text-main: #f7f2fa;
+      --text-muted: #a698b8;
+      --border: rgba(255, 143, 184, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #231433 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 44px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 14px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff4d6d, #b98eff);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--sakura-light), var(--lavender));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.04em;
+    }
+
+    .sub-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sakura-light);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .input-row {
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: var(--bg-card-sub);
+      border: 1px solid rgba(185, 142, 255, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--sakura);
+    }
+
+    .pt-calc-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pt-calc-box input {
+      flex: 1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+      font-size: 13px;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sakura), var(--lavender));
+      color: #140b1f;
+      box-shadow: 0 4px 14px rgba(255, 143, 184, 0.35);
+    }
+
+    .btn-next {
+      background: rgba(255, 143, 184, 0.15);
+      color: var(--sakura-light);
+      border: 1px solid rgba(255, 143, 184, 0.45);
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    .btn-dark {
+      background: var(--bg-card-sub);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .calc-preview {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-btn {
+      background: linear-gradient(180deg, #2b1d3f, #1d132b);
+      border: 1px solid rgba(255, 143, 184, 0.35);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--text-main);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .quick-btn strong {
+      display: block;
+      font-size: 15px;
+      color: var(--sakura-light);
+    }
+
+    .quick-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .quick-btn.bonus {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #33233d, #1f1429);
+    }
+
+    .quick-btn.bonus strong {
+      color: var(--gold);
+    }
+
+    .pity-bar-wrap {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      background: var(--bg-card-sub);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      color: var(--text-muted);
+    }
+
+    .pity-bar-wrap b {
+      color: var(--sakura-light);
+    }
+
+    /* スコープ切替 */
+    .scope-toggle {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .scope-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-card-sub);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .scope-btn.active {
+      color: #140b1f;
+      background: linear-gradient(135deg, var(--sakura-light), var(--lavender));
+    }
+
+    /* レア度別カウンターバー */
+    .rarity-overview {
+      background: #120c1a;
+      border: 1px solid rgba(255, 143, 184, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .rarity-overview-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .rarity-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .rarity-pill {
+      background: var(--bg-card-sub);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .rarity-pill strong {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* レア度単位の集約カード */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rarity-group-card {
+      background: #120c1a;
+      border: 1px solid rgba(185, 142, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .rarity-group-card.is-n {
+      opacity: 0.82;
+      border-style: dashed;
+    }
+
+    .rarity-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rarity-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sakura-light);
+    }
+
+    .prize-total-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(255, 212, 112, 0.14);
+      border: 1px solid rgba(255, 212, 112, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .prize-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prize-sub-row {
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .prize-sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .prize-sub-count {
+      font-size: 11px;
+      color: var(--lavender);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .winner-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .winner-chip {
+      background: var(--bg-card-sub);
+      border: 1px solid rgba(255, 143, 184, 0.28);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      color: var(--text-main);
+    }
+
+    .winner-chip b {
+      color: var(--sakura-light);
+    }
+
+    /* SR個別選択リスト */
+    .sr-individual-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(185, 142, 255, 0.25);
+    }
+
+    .sr-individual-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(44, 30, 64, 0.55);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    .sr-individual-name {
+      color: var(--sakura-light);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-select {
+      background: #2c1e40;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 143, 184, 0.5);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .rarity {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .r-LR  { background: linear-gradient(90deg, #ff4d6d, #ffd470, #70e1ff); color: #12091c; }
+    .r-UR  { background: #ff4d6d; color: #ffffff; }
+    .r-SSR { background: #ffd470; color: #1f1400; }
+    .r-SR  { background: #b98eff; color: #120824; }
+    .r-R   { background: #ff8fb8; color: #210712; }
+    .r-N   { background: #362c45; color: #d5cbe3; }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    /* タブ（生ログ／確率表） */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--bg-card-sub);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--text-main);
+      border-color: var(--sakura);
+      background: #2b1d3d;
+    }
+
+    .history-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .history-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .history-row {
+      background: var(--bg-card-sub);
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .history-listener {
+      color: var(--sakura-light);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .history-prize {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .rate-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-top">🌸 バナイベラスラン特別企画 🌸</div>
+      <h1>みくしき 闇ガチャ</h1>
+      <div class="sub-title">1回 10pt ／ レア度別・景品内訳まとめ</div>
+    </header>
+
+    <!-- 操作パネル -->
+    <div class="card">
+      <div class="card-title">
+        <span>👤 挑戦者＆ギフトpt入力</span>
+        <button class="btn btn-next" onclick="prepareNextPerson()">🔄 次の人へ</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="listenerName" placeholder="ツムメイト名を入力（例：みく）" />
+      </div>
+
+      <div class="pt-calc-box">
+        <input type="number" id="giftPt" placeholder="ギフトptを入力（例：500）" min="10" step="10" oninput="updatePtPreview()" />
+        <button class="btn btn-primary" onclick="rollByPt()">ptで回す！</button>
+      </div>
+      <div class="calc-preview" id="ptPreview">10pt ＝ 1連（500pt＋3連 ／ 1000pt＋10連）</div>
+
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="executeGacha(1)">
+          <strong>1連（10pt）</strong>
+          <span>お試し闇ガチャ</span>
+        </button>
+        <button class="quick-btn" onclick="executeGacha(10)">
+          <strong>10連（100pt）</strong>
+          <span>サクッと10回</span>
+        </button>
+        <button class="quick-btn bonus" onclick="executeGacha(53)">
+          <strong>53連（500pt）</strong>
+          <span>おまけ3連（R以上確定）</span>
+        </button>
+        <button class="quick-btn bonus" onclick="executeGacha(110)">
+          <strong>110連（1,000pt）</strong>
+          <span>おまけ10連（SR以上確定）</span>
+        </button>
+      </div>
+
+      <div class="pity-bar-wrap">
+        <span>総回転数: <b id="totalSpins">0</b>回</span>
+        <span>R確定まで: <b id="toR">50</b>回</span>
+        <span>SR確定まで: <b id="toSR">100</b>回</span>
+      </div>
+    </div>
+
+    <!-- メイン：レア度別・景品内訳まとめ -->
+    <div class="card">
+      <div class="card-title">
+        <span>🏆 当選まとめ（レア度ごとに集約）</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-dark" style="padding:4px 9px; font-size:11px;" onclick="copySummary()">集計コピー</button>
+          <button class="btn btn-dark" style="padding:4px 9px; font-size:11px;" onclick="clearCurrentSession()">今回クリア</button>
+        </div>
+      </div>
+
+      <div class="scope-toggle">
+        <button class="scope-btn active" id="scopeSessionBtn" onclick="setScope('session')">今回の抽選分（読み上げ用）</button>
+        <button class="scope-btn" id="scopeAllBtn" onclick="setScope('all')">全履歴の累計（配布用）</button>
+      </div>
+
+      <div id="rarityOverviewArea"></div>
+
+      <div class="summary-list" id="summaryList">
+        <div class="empty-msg">ガチャを回すと、レア度ごとにスッキリまとまるよ🌸</div>
+      </div>
+    </div>
+
+    <!-- サブ：生ログ・確率表 -->
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabHistoryBtn" onclick="switchTab('history')">📜 1回ごとの排出ログ</button>
+        <button class="tab-btn" id="tabRatesBtn" onclick="switchTab('rates')">📊 確率・景品一覧</button>
+      </div>
+
+      <div id="tabHistory">
+        <div class="history-controls">
+          <label style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" id="onlyHitFilter" onchange="renderHistory()" />
+            R以上の当たりだけ表示
+          </label>
+          <button class="btn btn-dark" style="padding:5px 10px; font-size:11px;" onclick="clearHistory()">全履歴リセット</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-msg">まだ履歴がありません</div>
+        </div>
+      </div>
+
+      <div id="tabRates" class="hidden">
+        <table class="rate-table" id="rateTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GACHA_POOL = [
+      {
+        rarity: "LR",
+        title: "LR（レジェンド）",
+        probText: "0.05%",
+        weight: 5,
+        items: ["【伝説】みくしき特別称号 ＋ 限定シークレットボイス（長尺）"]
+      },
+      {
+        rarity: "UR",
+        title: "UR（神引き）",
+        probText: "0.45%",
+        weight: 45,
+        items: ["みくしき直筆デジタルメッセージ画像（名前入り）"]
+      },
+      {
+        rarity: "SSR",
+        title: "SSR（大当たり）",
+        probText: "1.00%",
+        weight: 100,
+        items: [
+          "しきの直筆等身イラスト（デジグ）",
+          "しきの直筆SDイラスト（デジグ）"
+        ]
+      },
+      {
+        rarity: "SR",
+        title: "SR（当たり）",
+        probText: "4.50%",
+        weight: 450,
+        items: ["名前呼びセリフ読み（みく・しき／ヤンデレ・ツンデレ選択）"]
+      },
+      {
+        rarity: "R",
+        title: "R（小当たり）",
+        probText: "9.00%",
+        weight: 900,
+        items: [
+          "専用アイコンリング（みく単体Ver.）",
+          "専用アイコンリング（しき単体Ver.）",
+          "専用アイコンリング（みくしきペアVer.）",
+          "限定ヘッダー（みく単体Ver.）",
+          "限定ヘッダー（しき単体Ver.）",
+          "限定ヘッダー（みくしきペアVer.）"
+        ]
+      },
+      {
+        rarity: "N",
+        title: "N（闇ハズレ）",
+        probText: "85.00%",
+        weight: 8500,
+        items: [
+          "闇に消えた…（無反応・クール対応）",
+          "カルディアの霧に飲まれた…",
+          "「…今のギフト、見なかったことにするね？」",
+          "闇の底へ吸い込まれた（リアクションのみ）"
+        ]
+      }
+    ];
+
+    const SR_COMBOS = [
+      "未選択",
+      "みくツンデレ",
+      "みくヤンデレ",
+      "しきヤンデレ",
+      "しきツンデレ"
+    ];
+
+    const RARITY_LIST = ["LR", "UR", "SSR", "SR", "R", "N"];
+    const RARITY_TITLE_MAP = {
+      LR: "LR（レジェンド）",
+      UR: "UR（神引き）",
+      SSR: "SSR（大当たり）",
+      SR: "SR（当たり）",
+      R: "R（小当たり）",
+      N: "N（闇ハズレ）"
+    };
+    const RARITY_ORDER = { LR: 6, UR: 5, SSR: 4, SR: 3, R: 2, N: 1 };
+
+    let state = {
+      totalSpins: 0,
+      sinceR: 0,
+      sinceSR: 0,
+      history: []
+    };
+
+    let currentSessionIds = [];
+    let summaryScope = "session";
+
+    // 旧データ（srCast / srType形式）を新しい srCombo に変換するヘルパー
+    function getSrComboLabel(entry) {
+      if (entry.srCombo) return entry.srCombo;
+      if (entry.srCast && entry.srType && entry.srCast !== "未選択" && entry.srType !== "未選択") {
+        return `${entry.srCast}${entry.srType}`;
+      }
+      return "未選択";
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("mikushiki_yami_gacha_v5");
+        if (saved) state = JSON.parse(saved);
+      } catch (e) {}
+      updateCounters();
+      renderSummary();
+      renderHistory();
+      renderRateTable();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("mikushiki_yami_gacha_v5", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function prepareNextPerson() {
+      document.getElementById("listenerName").value = "";
+      document.getElementById("giftPt").value = "";
+      updatePtPreview();
+      currentSessionIds = [];
+      renderSummary();
+      document.getElementById("listenerName").focus();
+    }
+
+    function clearCurrentSession() {
+      currentSessionIds = [];
+      renderSummary();
+    }
+
+    function setScope(scope) {
+      summaryScope = scope;
+      document.getElementById("scopeSessionBtn").classList.toggle("active", scope === "session");
+      document.getElementById("scopeAllBtn").classList.toggle("active", scope === "all");
+      renderSummary();
+    }
+
+    function calcSpinsFromPt(pt) {
+      if (!pt || pt < 10) return { base: 0, bonus: 0, total: 0 };
+      const base = Math.floor(pt / 10);
+      let bonus = 0;
+      if (pt >= 1000) bonus = Math.floor(pt / 1000) * 10;
+      else if (pt >= 500) bonus = 3;
+      return { base, bonus, total: base + bonus };
+    }
+
+    function updatePtPreview() {
+      const pt = Number(document.getElementById("giftPt").value);
+      const preview = document.getElementById("ptPreview");
+      if (!pt || pt < 10) {
+        preview.textContent = "10pt ＝ 1連（500pt＋3連 ／ 1000pt＋10連）";
+        return;
+      }
+      const { base, bonus, total } = calcSpinsFromPt(pt);
+      preview.textContent = bonus > 0
+        ? `👉 ${pt}pt ＝ 基本${base}連 ＋ おまけ${bonus}連 ＝ 合計【${total}連】！`
+        : `👉 ${pt}pt ＝ 合計【${total}連】`;
+    }
+
+    function rollByPt() {
+      const pt = Number(document.getElementById("giftPt").value);
+      const { total } = calcSpinsFromPt(pt);
+      if (total <= 0) {
+        alert("10pt以上の数値を入力してね！");
+        return;
+      }
+      executeGacha(total);
+    }
+
+    function drawOne() {
+      state.totalSpins += 1;
+      state.sinceR += 1;
+      state.sinceSR += 1;
+
+      let minRank = 1;
+      let isPity = false;
+      if (state.sinceSR >= 100) { minRank = 3; isPity = true; }
+      else if (state.sinceR >= 50) { minRank = 2; isPity = true; }
+
+      const eligiblePools = GACHA_POOL.filter(p => RARITY_ORDER[p.rarity] >= minRank);
+      const totalWeight = eligiblePools.reduce((sum, p) => sum + p.weight, 0);
+      let rand = Math.random() * totalWeight;
+
+      let chosenPool = eligiblePools[eligiblePools.length - 1];
+      for (const pool of eligiblePools) {
+        if (rand < pool.weight) { chosenPool = pool; break; }
+        rand -= pool.weight;
+      }
+
+      const rank = RARITY_ORDER[chosenPool.rarity];
+      if (rank >= 2) state.sinceR = 0;
+      if (rank >= 3) state.sinceSR = 0;
+
+      const prize = chosenPool.items[Math.floor(Math.random() * chosenPool.items.length)];
+      return {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+        rarity: chosenPool.rarity,
+        prize: isPity ? `${prize}【天井確定】` : prize,
+        isHigh: rank >= 2,
+        srCombo: chosenPool.rarity === "SR" ? "未選択" : ""
+      };
+    }
+
+    function executeGacha(count) {
+      const listener = document.getElementById("listenerName").value.trim() || "名無しの迷イ仔";
+      const timeStr = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+      const newIds = [];
+
+      for (let i = 0; i < count; i++) {
+        const res = drawOne();
+        const entry = {
+          id: res.id,
+          listener,
+          rarity: res.rarity,
+          prize: res.prize,
+          isHigh: res.isHigh,
+          srCombo: res.srCombo,
+          time: timeStr
+        };
+        newIds.push(entry.id);
+        state.history.unshift(entry);
+      }
+
+      currentSessionIds = newIds;
+
+      if (state.history.length > 500) {
+        state.history = state.history.slice(0, 500);
+      }
+
+      saveState();
+      updateCounters();
+      renderSummary();
+      renderHistory();
+    }
+
+    // 1個ごとのSR組み合わせを個別保存
+    function updateSrComboById(entryId, value) {
+      const target = state.history.find(h => h.id === entryId);
+      if (target) {
+        target.srCombo = value;
+        saveState();
+        renderSummary();
+        renderHistory();
+      }
+    }
+
+    function buildRarityGroupedData(entries) {
+      const rarityMap = new Map();
+
+      entries.forEach(h => {
+        if (!rarityMap.has(h.rarity)) {
+          rarityMap.set(h.rarity, {
+            rarity: h.rarity,
+            totalCount: 0,
+            prizes: new Map()
+          });
+        }
+        const rGroup = rarityMap.get(h.rarity);
+        rGroup.totalCount += 1;
+
+        const prizeName = h.rarity === "N" ? "闇に消えた…（ハズレ・リアクション）" : h.prize;
+
+        if (!rGroup.prizes.has(prizeName)) {
+          rGroup.prizes.set(prizeName, {
+            prize: prizeName,
+            count: 0,
+            listeners: new Map(),
+            rawEntries: []
+          });
+        }
+        const pGroup = rGroup.prizes.get(prizeName);
+        pGroup.count += 1;
+        pGroup.rawEntries.push(h);
+
+        const combo = getSrComboLabel(h);
+        const lKey = h.rarity === "SR"
+          ? `${h.listener}（${combo}）`
+          : h.listener;
+        pGroup.listeners.set(lKey, (pGroup.listeners.get(lKey) || 0) + 1);
+      });
+
+      return [...rarityMap.values()].sort((a, b) => RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity]);
+    }
+
+    function renderSummary() {
+      const overviewArea = document.getElementById("rarityOverviewArea");
+      const list = document.getElementById("summaryList");
+      const idSet = new Set(currentSessionIds);
+      const source = summaryScope === "session"
+        ? state.history.filter(h => idSet.has(h.id))
+        : state.history;
+
+      if (source.length === 0) {
+        overviewArea.innerHTML = "";
+        list.innerHTML = `<div class="empty-msg">${
+          summaryScope === "session"
+            ? "上のボタンからガチャを回すと結果がここにまとまるよ🌸"
+            : "全履歴のデータはまだないよ"
+        }</div>`;
+        return;
+      }
+
+      const rarityCounts = { LR: 0, UR: 0, SSR: 0, SR: 0, R: 0, N: 0 };
+      source.forEach(e => {
+        rarityCounts[e.rarity] = (rarityCounts[e.rarity] || 0) + 1;
+      });
+
+      const titleLabel = summaryScope === "session"
+        ? `${escapeHtml(source[0].listener)} さん（合計 ${source.length}連）の内訳`
+        : `全履歴 累計（合計 ${source.length}連）の内訳`;
+
+      overviewArea.innerHTML = `
+        <div class="rarity-overview">
+          <div class="rarity-overview-title">${titleLabel}</div>
+          <div class="rarity-pills">
+            ${RARITY_LIST.map(r => `
+              <div class="rarity-pill">
+                <span class="rarity r-${r}">${r}</span>
+                <strong>×${rarityCounts[r]}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      const groupedByRarity = buildRarityGroupedData(source);
+
+      list.innerHTML = groupedByRarity.map(rg => {
+        const subRowsHtml = [...rg.prizes.values()].map(pg => {
+          const chips = [...pg.listeners.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([name, cnt]) => `<span class="winner-chip">${escapeHtml(name)} <b>×${cnt}</b></span>`)
+            .join("");
+
+          // SRの場合は、1個ずつ個別に組み合わせを選べるリストを表示
+          let srSelectHtml = "";
+          if (rg.rarity === "SR") {
+            const orderedEntries = [...pg.rawEntries].reverse();
+            srSelectHtml = `
+              <div class="sr-individual-list">
+                ${orderedEntries.map((entry, idx) => {
+                  const cur = getSrComboLabel(entry);
+                  return `
+                    <div class="sr-individual-item">
+                      <span class="sr-individual-name">#${idx + 1} ${escapeHtml(entry.listener)}</span>
+                      <select class="mini-select" onchange="updateSrComboById('${escapeJs(entry.id)}', this.value)">
+                        ${SR_COMBOS.map(opt => `<option value="${opt}" ${cur === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                      </select>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="prize-sub-row">
+              <div class="prize-sub-header">
+                <span>・${escapeHtml(pg.prize)}</span>
+                <span class="prize-sub-count">${pg.count}個</span>
+              </div>
+              <div class="winner-chips">${chips}</div>
+              ${srSelectHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rarity-group-card ${rg.rarity === 'N' ? 'is-n' : ''}">
+            <div class="rarity-group-head">
+              <div class="rarity-group-title">
+                <span class="rarity r-${rg.rarity}">${rg.rarity}</span>
+                <span>${RARITY_TITLE_MAP[rg.rarity]}</span>
+              </div>
+              <span class="prize-total-badge">計 ${rg.totalCount}個</span>
+            </div>
+            <div class="prize-sub-list">${subRowsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copySummary() {
+      const idSet = new Set(currentSessionIds);
+      const source = summaryScope === "session"
+        ? state.history.filter(h => idSet.has(h.id))
+        : state.history;
+
+      if (source.length === 0) {
+        alert("コピーする集計がまだないよ！");
+        return;
+      }
+
+      const rarityCounts = { LR: 0, UR: 0, SSR: 0, SR: 0, R: 0, N: 0 };
+      source.forEach(e => { rarityCounts[e.rarity] += 1; });
+
+      const header = summaryScope === "session"
+        ? `【みくしき闇ガチャ｜${source[0].listener}さん ${source.length}連結果】`
+        : `【みくしき闇ガチャ｜累計 ${source.length}連結果】`;
+
+      const overviewLine = RARITY_LIST.map(r => `${r}×${rarityCounts[r]}`).join(" / ");
+      const groupedByRarity = buildRarityGroupedData(source).filter(rg => rg.rarity !== "N");
+
+      const lines = [header, overviewLine];
+
+      if (groupedByRarity.length === 0) {
+        lines.push("すべて闇に消えた…（Nのみ）");
+      } else {
+        groupedByRarity.forEach(rg => {
+          lines.push(`\n■ ${rg.rarity}（計${rg.totalCount}個）`);
+          [...rg.prizes.values()].forEach(pg => {
+            const names = [...pg.listeners.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .map(([name, cnt]) => `${name}×${cnt}`)
+              .join("、");
+            lines.push(`・${pg.prize}（${pg.count}個）：${names}`);
+          });
+        });
+      }
+
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        alert("レア度ごとのまとめリストをコピーしたよ！");
+      });
+    }
+
+    function updateCounters() {
+      document.getElementById("totalSpins").textContent = state.totalSpins;
+      document.getElementById("toR").textContent = Math.max(1, 50 - state.sinceR);
+      document.getElementById("toSR").textContent = Math.max(1, 100 - state.sinceSR);
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const onlyHit = document.getElementById("onlyHitFilter").checked;
+      const filtered = onlyHit ? state.history.filter(h => h.isHigh) : state.history;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-msg">該当する履歴がありません</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.slice(0, 120).map(h => {
+        const srTag = h.rarity === "SR" ? `［${getSrComboLabel(h)}］` : "";
+        return `
+          <div class="history-row">
+            <div class="history-left">
+              <span class="rarity r-${h.rarity}">${h.rarity}</span>
+              <span class="history-listener">${escapeHtml(h.listener)}</span>
+              <span class="history-prize">${escapeHtml(h.prize + srTag)}</span>
+            </div>
+            <span style="color:var(--text-muted); font-size:11px; flex-shrink:0;">${h.time}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRateTable() {
+      const table = document.getElementById("rateTable");
+      table.innerHTML = GACHA_POOL.map(p => `
+        <tr>
+          <td style="width:65px;"><span class="rarity r-${p.rarity}">${p.rarity}</span></td>
+          <td style="width:60px; font-weight:700; color:var(--sakura-light);">${p.probText}</td>
+          <td style="color:var(--text-main);">${p.items.join(" ／ ")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      const isHistory = tab === "history";
+      document.getElementById("tabHistory").classList.toggle("hidden", !isHistory);
+      document.getElementById("tabRates").classList.toggle("hidden", isHistory);
+      document.getElementById("tabHistoryBtn").classList.toggle("active", isHistory);
+      document.getElementById("tabRatesBtn").classList.toggle("active", !isHistory);
+    }
+
+    function clearHistory() {
+      if (!confirm("回転数と履歴をすべてリセットする？")) return;
+      state = { totalSpins: 0, sinceR: 0, sinceSR: 0, history: [] };
+      currentSessionIds = [];
+      saveState();
+      updateCounters();
+      renderSummary();
+      renderHistory();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
